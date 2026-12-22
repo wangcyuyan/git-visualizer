@@ -1,0 +1,39 @@
+{
+  "name": "git-visualizer",
+  "private": true,
+  "version": "0.1.0",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "type": "module",
+  "description": "AI 时代 Git 可视化：四格子流水线、提交分支图、回滚实验室、worktree 与 Issue/PR 协作演示，并支持读取本机真实 Git 仓库（只读）",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:open": "node scripts/dev.mjs --open",
+    "dev:bg": "node scripts/start-background.mjs",
+    "server": "node server/server.mjs",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "start": "node server/server.mjs",
+    "verify": "node scripts/verify.mjs",
+    "e2e": "node scripts/e2e.mjs"
+  },
+  "dependencies": {
+    "@dagrejs/dagre": "^3.1.5",
+    "@xyflow/react": "^13.1.0",
+    "react": "^19.3.1",
+    "react-diff-viewer-continued": "^4.4.0",
+    "react-dom": "^19.3.1",
+    "simple-git": "^4.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "puppeteer-core": "^26.3.0",
+    "typescript": "^5.9.0",
+    "vite": "^8.4.5"
+  }
+}

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+evidence/*.tmp
+evidence/*.log
+evidence/*.pids.json
+.sandbox/
+.trae-html-share-packages/
+.screenshots/
+*.local
