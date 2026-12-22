@@ -58,7 +58,9 @@ export async function inspectRepo(repoPath) {
   try {
     inside = (await git.raw(['rev-parse', '--is-inside-work-tree'])).trim();
   } catch {
-    throw new Error('这不是一个 Git 仓库（没有找到 .git）');
+    throw new Error(
+      '这不是一个 Git 仓库（没有找到 .git）。请填写包含 .git 的项目根目录，例如 D:\\my-project；不要填写 Git 安装目录（如 D:\\Git）。',
+    );
   }
   if (inside !== 'true') throw new Error('这不是一个 Git 工作区');
 

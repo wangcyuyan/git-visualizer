@@ -292,6 +292,44 @@ try {
   await shot(pageReal, '07-real-repo.png');
   await pageReal.close();
 
+  // ── 7.1 非 Git 路径（例如误填 Git 安装目录）给出明确中文提示 ──
+  const nonRepoPath = path.join(tmpRepo, 'not-a-repo');
+  fs.mkdirSync(nonRepoPath, { recursive: true });
+  const pageNonRepo = await browser.newPage();
+  await pageNonRepo.setViewport({ width: 1600, height: 1000, deviceScaleFactor: 1 });
+  await pageNonRepo.goto(`${base}/?repo=${encodeURIComponent(nonRepoPath)}`, { waitUntil: 'networkidle0', timeout: 30000 });
+  await pageNonRepo.waitForSelector('.real-error', { timeout: 10000 });
+  const nonRepoText = await pageNonRepo.$eval('.real-error', (el) => el.textContent || '');
+  check(
+    '非 Git 路径提示包含 .git 项目根目录指引（不暴露原始网络错误）',
+    nonRepoText.includes('不是一个 Git 仓库') && nonRepoText.includes('项目根目录') && !nonRepoText.includes('NetworkError'),
+    nonRepoText,
+  );
+  await pageNonRepo.close();
+
+  // ── 7.2 API 断开时给出可操作的中文提示，而不是 NetworkError ──
+  const pageNet = await browser.newPage();
+  await pageNet.setViewport({ width: 1600, height: 1000, deviceScaleFactor: 1 });
+  await pageNet.setRequestInterception(true);
+  pageNet.on('request', (req) => {
+    if (req.url().includes('/api/health')) {
+      req.respond({ status: 200, contentType: 'application/json', body: '{"ok":true}' });
+    } else if (req.url().includes('/api/repo')) {
+      req.abort('failed');
+    } else {
+      req.continue();
+    }
+  });
+  await pageNet.goto(`${base}/?repo=${encodeURIComponent(repoPath)}`, { waitUntil: 'networkidle0', timeout: 30000 });
+  await pageNet.waitForSelector('.real-error', { timeout: 10000 });
+  const netErrText = await pageNet.$eval('.real-error', (el) => el.textContent || '');
+  check(
+    'API 断开时提示启动 start.bat / npm run dev（不暴露 NetworkError）',
+    netErrText.includes('无法连接本地 API 服务') && netErrText.includes('start.bat') && !netErrText.includes('NetworkError'),
+    netErrText,
+  );
+  await pageNet.close();
+
   // ── 7.5 模拟静态站点（无本地 API）时的友好提示 ──
   const pageStatic = await browser.newPage();
   await pageStatic.setViewport({ width: 1600, height: 1000, deviceScaleFactor: 1 });

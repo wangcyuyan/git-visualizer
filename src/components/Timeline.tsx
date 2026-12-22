@@ -50,9 +50,7 @@ export function Timeline({ steps, currentIndex, onSelect }: Props) {
                 );
               })}
             </div>
-            <div className="timeline-group-label" style={{ color: `${actColor(group.act)}cc` }}>
-              {group.act}
-            </div>
+            <div className="timeline-group-label">{group.act}</div>
           </div>
         ))}
       </div>

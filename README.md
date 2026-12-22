@@ -86,6 +86,7 @@ npm run start
 | vite / @vitejs/plugin-react | 8.4.5 / 6.3.1 | MIT | 构建与开发服务 |
 | typescript | 5.x | Apache-2.0 | 类型检查 |
 | puppeteer-core（仅开发验证） | 26.3.0 | Apache-2.0 | 驱动本机 Chrome 做端到端测试 |
+| Impeccable（仅开发期布局审计） | 4.13.16 | Apache-2.0 | 布局、可读性与对比度检测，未打包进站点 |
 
 交互思路参考了 Learn Git Branching（MIT，https://github.com/pcottle/learnGitBranching），未直接拷贝其代码。
 

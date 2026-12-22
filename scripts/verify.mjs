@@ -186,7 +186,11 @@ try {
   } catch (e) {
     nonRepoError = e instanceof Error ? e.message : String(e);
   }
-  check('非 Git 目录返回明确错误', nonRepoError.includes('不是一个 Git 仓库'), nonRepoError);
+  check(
+    '非 Git 目录返回明确错误与路径指引',
+    nonRepoError.includes('不是一个 Git 仓库') && nonRepoError.includes('项目根目录'),
+    nonRepoError,
+  );
 
   let missingError = '';
   try {

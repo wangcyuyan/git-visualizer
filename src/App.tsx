@@ -90,7 +90,14 @@ export default function App() {
       }
     } catch (e) {
       setRealData(null);
-      setRealError(e instanceof Error ? e.message : String(e));
+      const msg = e instanceof Error ? e.message : String(e);
+      if (/NetworkError|Failed to fetch|fetch failed|Load failed|Network request failed/i.test(msg)) {
+        setRealError(
+          '无法连接本地 API 服务（127.0.0.1:8787）。请双击 start.bat，或运行 npm run dev 启动完整服务后，再点击「加载」。',
+        );
+      } else {
+        setRealError(msg);
+      }
     } finally {
       setRealLoading(false);
     }
@@ -255,7 +262,7 @@ export default function App() {
                   <input
                     id="repo-path"
                     value={realPath}
-                    placeholder="例如 D:\\my-project"
+                    placeholder="例如 D:\\my-project（包含 .git 的项目根目录）"
                     onChange={(e) => setRealPath(e.target.value)}
                     onKeyDown={(e) => {
                       if (e.key === 'Enter') void loadReal(realPath);
@@ -267,7 +274,8 @@ export default function App() {
                 </div>
                 {realError && <div className="real-error">{realError}</div>}
                 <p className="real-hint">
-                  后端只执行读取类 git 命令（status / log / branch / worktree），不会执行 commit、push、reset 等写操作。
+                  请填写包含 <code>.git</code> 的项目根目录（不是 Git 安装目录，例如不要填 <code>D:\Git</code>）。后端只执行读取类 git
+                  命令（status / log / branch / worktree），不会执行 commit、push、reset 等写操作。
                 </p>
               </div>
             )}
