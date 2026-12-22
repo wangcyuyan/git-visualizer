@@ -69,11 +69,9 @@ npm run start
 
 ### GitHub Pages（公开演示版）
 
-推送到 GitHub 的 `main` 分支后，`.github/workflows/deploy.yml` 会自动构建并部署到 GitHub Pages，地址格式为：
+在线体验：**https://wangcyuyan.github.io/git-visualizer/**
 
-```text
-https://<你的 GitHub 用户名>.github.io/<仓库名>/
-```
+推送到 GitHub 的 `main` 分支后，`.github/workflows/deploy.yml` 会自动构建并部署到 GitHub Pages。
 
 > 首次使用需要在 GitHub 仓库的 **Settings → Pages → Build and deployment → Source** 中选择 **GitHub Actions**。
 > 在线版是纯前端静态站点，可以完整体验 11 幕剧本、分支图、Worktree、Issue/PR、回滚实验室；真实仓库只读模式需要在本地运行（见下方说明）。
