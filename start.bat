@@ -1,26 +1,29 @@
 @echo off
-chcp 65001 >nul
+setlocal
 cd /d "%~dp0"
 title Git Visualizer
 
 where node >nul 2>nul
 if errorlevel 1 (
-  echo 未检测到 Node.js，请先安装 Node.js 20 或更高版本：https://nodejs.org/
+  echo Node.js was not found. Please install Node.js 20 or newer: https://nodejs.org/
   pause
   exit /b 1
 )
 
 if not exist "node_modules\" (
-  echo 首次运行，正在安装依赖，请稍候...
+  echo Installing dependencies for the first time...
   call npm install
   if errorlevel 1 (
-    echo 依赖安装失败，请检查网络后重试。
+    echo Failed to install dependencies. Please check your network and try again.
     pause
     exit /b 1
   )
 )
 
-echo 正在启动 Git 可视化，浏览器将自动打开 http://127.0.0.1:5173/
-echo 关闭本窗口或按 Ctrl+C 可停止服务。
-call npm run dev:open
-pause
+echo Starting Git Visualizer...
+node scripts\start-local.mjs
+if errorlevel 1 (
+  echo Startup failed. Please check whether ports 5173 and 8787 are available.
+  pause
+)
+endlocal

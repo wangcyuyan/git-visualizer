@@ -13,4 +13,4 @@ if [ ! -d node_modules ]; then
 fi
 
 echo "正在启动 Git 可视化，浏览器将自动打开 http://127.0.0.1:5173/"
-exec npm run dev:open
+exec node scripts/start-local.mjs
